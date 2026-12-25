@@ -29,26 +29,45 @@ An AI-powered academic assistant that transforms your PDF documents into an inte
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart LR
+  U[User / Browser] --> F[React + Vite Frontend<br/>localhost:5173]
+  F -->|PDF upload / questions| B[FastAPI Backend<br/>localhost:8000]
+  B -->|extract + embed| AI[Google Gemini / HuggingFace Embeddings]
+  B -->|similarity search| V[FAISS Vector Store]
+  B -->|generate| L[LLM: flashcards, quizzes, Q&A]
+```
+
 ## How to Run
 
-### 1. One-Click Start (Recommended)
-I've created a `start_app.cmd` (or you can run `python run_all.py`) in the root directory. This will start the Backend and Frontend together.
+### Prerequisites
+- Python 3.9+ and Node.js 18+
+- A Google Gemini API key (or use the local HuggingFace fallback)
 
-### 2. Manual Start
+### 1. Manual Start
 
 #### Backend
 ```bash
-cd study-assistant/backend
+cd backend
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+export GOOGLE_API_KEY="your-gemini-api-key"   # optional if using local fallback
+export FRONTEND_URL="http://localhost:5173"   # optional, defaults to localhost:5173
 python -m uvicorn main:app --reload
 ```
-*Runs on [http://localhost:8000](http://localhost:8000)*
+*Runs on [http://localhost:8000](http://localhost:8000), interactive docs at `/docs`.*
 
 #### Frontend
 ```bash
-cd study-assistant/frontend
+cd frontend
+cp .env.example .env               # VITE_API_URL=http://127.0.0.1:8000
+npm install
 npm run dev
 ```
-*Runs on [http://localhost:5173](http://localhost:5173)*
+*Runs on [http://localhost:5173](http://localhost:5173).*
 
 ---
 

@@ -54,3 +54,11 @@ npm run dev
 
 ## Design & Speed
 The application is now optimized for **extreme speed**. Most document analysis happens in parallel, and already-analyzed files will load **instantly** without reprocessing.
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to get started. Feel free to open an issue for bugs, ideas, or questions.
+
+## Support
+
+If you find this project useful, consider giving it a ⭐ on GitHub — it helps others discover it.
